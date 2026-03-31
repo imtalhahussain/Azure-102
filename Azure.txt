@@ -1,0 +1,5 @@
+def hello(my):
+    print("hello", my)
+
+name = input("whatss your name?")
+hello(name)
