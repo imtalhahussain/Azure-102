@@ -29,10 +29,11 @@ print(fullname)
 ## Methods - 
 """
 #If statement 
+"""
 import random
 
 def get_choice():
-    my_player = input("What is your choice ")
+    my_player = input("What is your choice (rock, paper, scissors) ")
     options = ["Rock", "Paper", "Sissors"]
     my_computer = random.choice(options)
     choices = {"player" : my_player,"computer" : my_computer}
@@ -40,6 +41,43 @@ def get_choice():
 def check_win(player, computer):
     print(f"You chose {player}, computer chose {computer}")
     if player == computer:
-        return "It's a tie!" 
+        return "It's a tie!"
+    elif player == "Rock": 
+        if computer =="Paper":
+            return "Computer won"
+        else:
+            return "Player won"
+    elif player == "Paper":
+        if computer =="Scissors":
+            return "Computer won"
+        else:
+            return "Player won"
+    elif player == "Scissors":
+        if computer =="Rock":
+            return "Computer won"
+        else:
+            return "Player won"
     
-check_win("rock", "paper")
+choices = get_choice()
+result = check_win(choices["player"], choices["computer"])
+print(result)
+"""
+import random
+def get_random():
+    my_user = input("Guess the Number (From 1-10) ")
+    options = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+    my_comp = random.choice(options)
+    choices = {"player" : my_user, "computer" : my_comp}
+    return choices
+def check_win(player,computer):
+    if player == computer:
+        return "You got it!"
+    elif player > computer:
+        return "Higher"
+    else:
+        return "Lower"
+    
+choices = get_random()
+result = check_win(choices["player"], choices["computer"])
+print(result)
+
